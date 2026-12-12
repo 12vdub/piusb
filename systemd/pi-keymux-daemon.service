@@ -1,0 +1,25 @@
+[Unit]
+Description=pi-keymux Bluetooth keyboard remapper
+After=bluetooth.service pi-keymux-gadget.service
+Requires=pi-keymux-gadget.service
+
+[Service]
+Type=simple
+User=pi-keymux
+Group=pi-keymux
+SupplementaryGroups=input dialout
+RuntimeDirectory=pi-keymux
+RuntimeDirectoryMode=0770
+Environment=PI_KEYMUX_CONFIG=/etc/pi-keymux/config.json
+Environment=PI_KEYMUX_SOCKET=/run/pi-keymux/control.sock
+EnvironmentFile=-/etc/default/pi-keymux
+ExecStart=/opt/pi-keymux/venv/bin/pi-keymux-daemon
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/run/pi-keymux
+
+[Install]
+WantedBy=multi-user.target

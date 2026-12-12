@@ -1,0 +1,23 @@
+[Unit]
+Description=pi-keymux web configuration UI
+After=network-online.target pi-keymux-daemon.service
+Wants=network-online.target
+Requires=pi-keymux-daemon.service
+
+[Service]
+Type=simple
+User=pi-keymux
+Group=pi-keymux
+SupplementaryGroups=bluetooth
+Environment=PI_KEYMUX_CONFIG=/etc/pi-keymux/config.json
+Environment=PI_KEYMUX_SOCKET=/run/pi-keymux/control.sock
+ExecStart=/opt/pi-keymux/venv/bin/pi-keymux-web
+Restart=always
+RestartSec=2
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/etc/pi-keymux /run/pi-keymux
+
+[Install]
+WantedBy=multi-user.target

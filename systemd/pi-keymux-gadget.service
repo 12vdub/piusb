@@ -1,0 +1,14 @@
+[Unit]
+Description=pi-keymux USB HID gadget
+After=systemd-modules-load.service
+Before=pi-keymux-daemon.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+EnvironmentFile=-/etc/default/pi-keymux
+ExecStart=/opt/pi-keymux/scripts/setup-gadget.sh
+ExecStop=/opt/pi-keymux/scripts/teardown-gadget.sh
+
+[Install]
+WantedBy=multi-user.target

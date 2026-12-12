@@ -1,0 +1,28 @@
+{
+  "launch_app": {
+    "command": "C:\\Windows\\System32\\notepad.exe",
+    "args": [],
+    "argument_count": 0,
+    "timeout_seconds": 10
+  },
+  "mute_mic": {
+    "command": "C:\\Tools\\AudioSwitch.exe",
+    "args": ["--mute-microphone"],
+    "argument_count": 0
+  },
+  "switch_audio_output": {
+    "command": "C:\\Tools\\AudioSwitch.exe",
+    "args": ["--set-default", "{arg0}"],
+    "argument_count": 1
+  },
+  "lock_screen": {
+    "command": "C:\\Windows\\System32\\rundll32.exe",
+    "args": ["user32.dll,LockWorkStation"],
+    "argument_count": 0
+  },
+  "sleep": {
+    "command": "C:\\Windows\\System32\\rundll32.exe",
+    "args": ["powrprof.dll,SetSuspendState", "0,1,0"],
+    "argument_count": 0
+  }
+}

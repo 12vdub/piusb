@@ -1,0 +1,3 @@
+[console_scripts]
+pi-keymux-daemon = pi_keymux.daemon:main
+pi-keymux-web = pi_keymux.web:main

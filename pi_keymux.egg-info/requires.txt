@@ -1,0 +1,8 @@
+evdev>=1.7.1
+fastapi>=0.110
+uvicorn[standard]>=0.27
+pydantic>=2.6
+
+[test]
+pytest>=8
+httpx>=0.27

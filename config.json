@@ -1,0 +1,78 @@
+{
+  "version": 1,
+  "active_mode": "Normal",
+  "emergency_chord": ["KEY_LEFTCTRL", "KEY_LEFTALT", "KEY_ESC"],
+  "hotkeys": {
+    "KEY_LEFTCTRL+KEY_LEFTALT+KEY_F1": "Normal",
+    "KEY_LEFTCTRL+KEY_LEFTALT+KEY_F2": "Custom",
+    "KEY_LEFTCTRL+KEY_LEFTALT+KEY_F3": "Keybinds"
+  },
+  "device": {},
+  "web": {
+    "host": "0.0.0.0",
+    "port": 8080
+  },
+  "pc_agent": {
+    "host": "0.0.0.0",
+    "port": 8765
+  },
+  "modes": {
+    "Normal": {
+      "name": "Normal",
+      "extends": null,
+      "rules": {},
+      "deck": []
+    },
+    "Custom": {
+      "name": "Custom",
+      "extends": "Normal",
+      "rules": {
+        "KEY_CAPSLOCK": {
+          "type": "tap_hold",
+          "timeout_ms": 180,
+          "tap": {"type": "remap", "key": "KEY_ESC"},
+          "hold": {"type": "remap", "key": "KEY_LEFTCTRL"}
+        },
+        "KEY_MENU": {"type": "disabled"},
+        "KEY_F13": {
+          "type": "pc_command",
+          "transport": "http",
+          "method": "POST",
+          "url": "http://PC-IP:8765/action",
+          "bearer_token": "configure-a-long-random-token",
+          "body": {"name": "mute_mic", "args": []},
+          "timeout_seconds": 2,
+          "retries": 0
+        }
+      },
+      "deck": []
+    },
+    "Keybinds": {
+      "name": "Keybinds",
+      "extends": "Normal",
+      "rules": {
+        "KEY_RIGHTALT": {
+          "type": "layer",
+          "name": "navigation",
+          "map": {
+            "KEY_H": {"type": "remap", "key": "KEY_LEFT"},
+            "KEY_J": {"type": "remap", "key": "KEY_DOWN"},
+            "KEY_K": {"type": "remap", "key": "KEY_UP"},
+            "KEY_L": {"type": "remap", "key": "KEY_RIGHT"},
+            "KEY_M": {"type": "consumer", "key": "KEY_MUTE"},
+            "KEY_COMMA": {"type": "consumer", "key": "KEY_VOLUMEDOWN"},
+            "KEY_DOT": {"type": "consumer", "key": "KEY_VOLUMEUP"},
+            "KEY_S": {
+              "type": "macro",
+              "steps": [
+                {"type": "key", "key": "KEY_LEFTCTRL"},
+                {"type": "key", "key": "KEY_S"}
+              ]
+            }
+          }
+        }
+      },
+      "deck": []
+    }
+  }
+}
